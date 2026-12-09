@@ -17,6 +17,7 @@ const cors=require("cors")
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  process.env.RENDER_EXTERNAL_URL,
   "http://localhost:5173",
   "http://127.0.0.1:5173",
 ].filter(Boolean);
@@ -25,7 +26,8 @@ const corsOrigin = (origin, callback) => {
   if (
     !origin ||
     allowedOrigins.includes(origin) ||
-    /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
+    /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin) ||
+    /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(origin)
   ) {
     return callback(null, true);
   }
