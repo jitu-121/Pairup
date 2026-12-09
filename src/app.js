@@ -3,6 +3,7 @@ const http = require("http");
 const express = require("express");
 const connectDB=require("./config/database.js");
 const app = express();
+app.set("trust proxy", 1);
 const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
 const requestRouter = require("./routes/request");
@@ -38,6 +39,10 @@ app.use(
 const {userAuth}=require("./middlewares/auth.js");
 app.use(express.json());
 app.use(cookieParser());
+
+app.get("/", (req, res) => {
+  res.json({ status: "ok", service: "pairup-api" });
+});
 
 app.use("/",authRouter);
 app.use("/",profileRouter);

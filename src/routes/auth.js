@@ -3,6 +3,16 @@ const User=require("../models/user");
 const authRouter=express.Router();
 const {ValidateSignUpData}=require("../utils/validation.js");
 const bcrypt= require("bcrypt");
+
+function getCookieOptions() {
+  const isProd = process.env.NODE_ENV === "production";
+  return {
+    expires: new Date(Date.now() + 8 * 3600000),
+    httpOnly: true,
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
+  };
+}
 authRouter.post("/signup", async (req, res) => {
  try {
   ValidateSignUpData(req)
@@ -20,9 +30,7 @@ authRouter.post("/signup", async (req, res) => {
     }
     const savedUser=await user.save();
     const token =await savedUser.getJWT();
-    res.cookie("token",token,{
-      expires:new Date(Date.now()+8*3600000),
-    })
+    res.cookie("token", token, getCookieOptions());
     res.json({message:"User Added successfully!", data : savedUser});
   } catch (err) {
     res.status(400).send("Error:" + err.message);
@@ -43,9 +51,7 @@ authRouter.post("/login",async(req,res)=>{
     if(isPasswordvalid)
     {
       const token=await user.getJWT();
-      res.cookie("token", token, {
-  expires: new Date(Date.now() + 8 * 60 * 60 * 1000),
-});
+      res.cookie("token", token, getCookieOptions());
       res.send(user);
 
     }
@@ -59,9 +65,13 @@ authRouter.post("/login",async(req,res)=>{
   }
 })
 authRouter.post("/logout",async(req,res)=>{
-    res.cookie("token",null,{
-        expires : new Date(Date.now())
-    })
+    const isProd = process.env.NODE_ENV === "production";
+    res.cookie("token", null, {
+        expires: new Date(Date.now()),
+        httpOnly: true,
+        sameSite: isProd ? "none" : "lax",
+        secure: isProd,
+    });
     res.json({message:"user logged out successfully"});
 });
  module.exports =authRouter; 
