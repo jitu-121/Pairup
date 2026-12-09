@@ -1,5 +1,6 @@
 export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:7777";
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? "" : "http://localhost:7777");
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE_URL}${path}`, {

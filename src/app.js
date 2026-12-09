@@ -1,5 +1,7 @@
 require('dotenv').config();
 const http = require("http");
+const path = require("path");
+const fs = require("fs");
 const express = require("express");
 const connectDB=require("./config/database.js");
 const app = express();
@@ -40,7 +42,7 @@ const {userAuth}=require("./middlewares/auth.js");
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/", (req, res) => {
+app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "pairup-api" });
 });
 
@@ -49,6 +51,14 @@ app.use("/",profileRouter);
 app.use("/",requestRouter);
 app.use("/", userRouter);
 app.use("/", chatRouter);
+
+const clientDistPath = path.join(__dirname, "../client/dist");
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(clientDistPath, "index.html"));
+  });
+}
 
 const server = http.createServer(app);
 initializeSocket(server, corsOrigin);
