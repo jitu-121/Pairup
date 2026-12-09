@@ -8,12 +8,12 @@ const {userAuth}=require("../middlewares/auth.js");
 profileRouter.get("/profile/view",userAuth,async(req,res)=>{
   try{
          
-         const user =req.user;
-         if(!user)
-         {
+         const user = req.user;
+         if (!user) {
           throw new Error("user is not found");
          }
-         res.send(user.firstName);
+         const { password, ...safeUser } = user.toObject();
+         res.json({ data: safeUser });
          
   }
   catch(err)

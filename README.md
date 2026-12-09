@@ -1,95 +1,79 @@
-# 🚀 PairUp
+# PairUp
 
-**PairUp** is a backend-powered platform that helps developers find compatible partners for hackathons based on shared interests and skills.
-
----
-
-## 📌 Tech Stack
-
-- **Backend:** Node.js, Express.js  
-- **Database:** MongoDB Atlas  
-- **Deployment:** AWS  
+**PairUp** is a full-stack developer matching platform that helps engineers discover collaborators, connect based on shared or complementary tech stacks, and chat in real time.
 
 ---
 
-## ✨ Features
+## Tech Stack
 
-- 🔐 Secure user authentication and authorization (JWT-based)  
-- 🤝 Intelligent pairing system based on user interests and skills  
-- 📦 RESTful APIs for user management and pairing workflows  
-- 🧩 Flexible and scalable NoSQL database design  
-- ☁️ Cloud deployment ensuring high availability and performance  
-
----
-
-## 🏗️ Architecture Overview
-
-The backend is built using a modular and scalable architecture:
-
-- **Routes:** Handle API endpoints  
-- **Controllers:** Manage request-response logic  
-- **Models:** Define database schemas  
-- **Middleware:** Authentication, error handling  
+- **Frontend:** React, Vite, Tailwind CSS, Framer Motion, React Router, Lucide Icons, Socket.IO Client
+- **Backend:** Node.js, Express.js, Socket.IO
+- **Database:** MongoDB (Mongoose)
+- **Auth:** JWT (HTTP cookies) + bcrypt
 
 ---
 
-## 🔑 Authentication
+## Features
 
-- JWT-based authentication system  
-- Secure route protection  
-- Token validation for authorized access  
-
----
-
-## 📡 API Endpoints (Sample)
-
-| Method | Endpoint         | Description              |
-|--------|----------------|--------------------------|
-| POST   | /api/auth      | Register/Login user      |
-| GET    | /api/users     | Get user data            |
-| POST   | /api/pair      | Create pairing request   |
-| GET    | /api/pair      | Fetch matches            |
+- **Authentication & Onboarding:** Sign up with strong-password validation, sign in, cookie-based JWT sessions, and guided profile creation.
+- **Smart Matching Feed:** Multi-signal recommendation engine (`Similar Stack` vs. `Complementary Stack` modes), swipe-history learning, skill/age/gender filters, keyboard shortcuts (`←` / `→`), drag-to-swipe, and `Undo` support.
+- **Requests Inbox:** View and review incoming requests (`Accept` / `Reject`), plus a `Sent` tab to track or withdraw outgoing requests.
+- **Connections & Real-Time Chat:** Searchable, skill-filterable connections directory with profile drawers, live online presence, typing indicators, and persistent 1-on-1 Socket.IO messaging.
+- **Profile & Security:** Edit bio, headline, GitHub/Portfolio links, skills tags, instant avatar presets, and update password with a live card preview.
 
 ---
 
-## ⚙️ Installation & Setup
+## API Overview
 
-1. Clone the repository:
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/signup` | Register a new developer account |
+| `POST` | `/login` | Sign in and set JWT cookie |
+| `POST` | `/logout` | Clear session cookie |
+| `GET` | `/profile/view` | Fetch current authenticated user |
+| `PATCH` | `/profile/edit` | Update profile fields and links |
+| `PATCH` | `/profile/password` | Change account password |
+| `GET` | `/feed` | Ranked developer feed (`mode`, `skill`, `gender`, `minAge`, `maxAge`) |
+| `POST` | `/request/send/:status/:toUserId` | Send `interested` or `ignored` |
+| `POST` | `/request/review/:status/:requestId` | `accepted` or `rejected` incoming request |
+| `DELETE` | `/request/undo/:toUserId` | Undo/withdraw pending request |
+| `GET` | `/user/requests/received` | List incoming pending requests |
+| `GET` | `/user/requests/sent` | List outgoing pending requests |
+| `GET` | `/user/connections` | List accepted connections |
+| `GET` | `/chat/:targetUserId` | Fetch persistent chat history |
+
+---
+
+## Local Setup
+
+1. **Clone & install backend dependencies:**
    ```bash
    git clone https://github.com/jitu-121/Pairup.git
    cd Pairup
+   npm install
+   ```
 
+2. **Configure backend environment:**
+   Copy `.env.example` to `.env` and set your values:
+   ```env
+   MONGO_URI=your_mongodb_connection_string
+   PORT=7777
+   JWT_SECRET=your_secret_key
+   CLIENT_URL=http://localhost:5173
+   ```
 
-Install dependencies:
+3. **Install & configure frontend:**
+   ```bash
+   cd client
+   npm install
+   ```
+   Optionally copy `client/.env.example` to `client/.env` (`VITE_API_URL=http://localhost:7777`).
 
-npm install
+4. **Run both servers:**
+   - Backend: `npm run dev` (from root)
+   - Frontend: `cd client && npm run dev`
 
-Create a .env file and add:
-
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-PORT=5000
-
-Run the server:
-
-npm start
-☁️ Deployment
-
-The backend is deployed on AWS for:
-
-Scalability
-Reliability
-High performance
-
-🎯 Future Improvements
-Real-time matching (WebSockets)
-Advanced recommendation algorithm
-Frontend integration
-User chat system
-🤝 Contributing
-
-Contributions are welcome! Feel free to fork the repo and submit a pull request.
-
-📬 Contact
-
-If you have any questions or suggestions, feel free to reach out!
+5. *(Optional)* Seed 100 sample developer profiles:
+   ```bash
+   node src/utils/seedUsers.js
+   ```

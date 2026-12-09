@@ -7,7 +7,7 @@ const userAuth = async(req, res, next) => {
            {
             throw new Error("invalid token");
            }
-           const decodeMessage=await jwt.verify(token,"Pairup@777");
+           const decodeMessage=await jwt.verify(token,process.env.JWT_SECRET || "Pairup@777");
   
            const {_id}=decodeMessage;
            const user =await User.findById(_id);
@@ -21,7 +21,7 @@ const userAuth = async(req, res, next) => {
     }
     catch(err)
     {
-      res.status(400).send("ERROR:"+err.message);
+      res.status(401).send("ERROR:"+err.message);
     }
 };
 

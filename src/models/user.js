@@ -70,6 +70,32 @@ const userSchema = new mongoose.Schema({
       type:String,
       default:"This is a photo"
    },
+   headline:{
+      type:String,
+      trim:true,
+      maxLength:100,
+      default:"",
+   },
+   githubUrl:{
+      type:String,
+      trim:true,
+      default:"",
+      validate(value){
+         if(value && !validator.isURL(value)){
+            throw new Error("Not a valid GitHub URL");
+         }
+      }
+   },
+   portfolioUrl:{
+      type:String,
+      trim:true,
+      default:"",
+      validate(value){
+         if(value && !validator.isURL(value)){
+            throw new Error("Not a valid Portfolio URL");
+         }
+      }
+   },
    skills:
    {
       type:[String],
@@ -78,10 +104,10 @@ const userSchema = new mongoose.Schema({
 
 userSchema.methods.getJWT=async function(){
    const user=this;
-   const token=await jwt.sign({_id:user._id},"Pairup@777",{expiresIn:"7d"});
+   const token=await jwt.sign({_id:user._id},process.env.JWT_SECRET || "Pairup@777",{expiresIn:"7d"});
    return token; 
 };
-userSchema.index({ firstnName: 1, lastName: 1 })
+userSchema.index({ firstName: 1, lastName: 1 })
 
 userSchema.methods.validatePassword=async function(passwordInputByuser){
 const user=this;

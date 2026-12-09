@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #0a0a0a;
+    --text-cream: #EAE4D5;
+    --text-muted: rgba(234, 228, 213, 0.55);
+    --text-dim: rgba(234, 228, 213, 0.45);
+    --accent-orange: #E8400C;
+    --accent-orange-bright: #E8470A;
+    --surface-panel: rgba(255, 255, 255, 0.02);
+    --border-hairline: rgba(255, 255, 255, 0.07);
+    --border-accent: rgba(232, 64, 12, 0.25);
+  }
+
+  html,
+  body {
+    background-color: #0a0a0a;
+    color: #EAE4D5;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #E8400C;
+    color: #0a0a0a;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+
+.font-body {
+  font-family: 'Barlow', sans-serif;
+  line-height: 1.8;
+}
+
+.micro-label {
+  font-family: 'Barlow', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(234, 228, 213, 0.55);
+}
+
+.ghost-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 71, 10, 0.45);
+  line-height: 0.85;
+  user-select: none;
+}
+
+.ambient-glow {
+  background: radial-gradient(circle, rgba(232, 71, 10, 0.16) 0%, rgba(232, 71, 10, 0.04) 40%, rgba(232, 71, 10, 0) 70%);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.dot-grid-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.8' fill='rgba(234,228,213,0.09)'/%3E%3C/svg%3E");
+}
+
+.editorial-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 228, 213, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E8400C;
+}

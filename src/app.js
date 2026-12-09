@@ -1,18 +1,38 @@
 require('dotenv').config();
+const http = require("http");
 const express = require("express");
 const connectDB=require("./config/database.js");
 const app = express();
 const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
 const requestRouter = require("./routes/request");
-const userRouter=require("./routes/user")
+const userRouter=require("./routes/user");
+const chatRouter = require("./routes/chat");
+const initializeSocket = require("./utils/socket");
 const cookieParser=require("cookie-parser");
 const cors=require("cors")
 
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+].filter(Boolean);
+
+const corsOrigin = (origin, callback) => {
+  if (
+    !origin ||
+    allowedOrigins.includes(origin) ||
+    /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
+  ) {
+    return callback(null, true);
+  }
+  return callback(new Error("Not allowed by CORS"));
+};
+
 app.use(
   cors({
-    origin:"http://localhost:5173",
-    credentials:true,
+    origin: corsOrigin,
+    credentials: true,
   })
 );
 const {userAuth}=require("./middlewares/auth.js");
@@ -23,12 +43,16 @@ app.use("/",authRouter);
 app.use("/",profileRouter);
 app.use("/",requestRouter);
 app.use("/", userRouter);
+app.use("/", chatRouter);
 
+const server = http.createServer(app);
+initializeSocket(server, corsOrigin);
 
+const PORT = process.env.PORT || 7777;
 connectDB().then(()=>{
     console.log("database connected succesfully...");
-    app.listen(7777, () => {
-  console.log("Server is successfully listening on port 7777...");
+    server.listen(PORT, () => {
+  console.log(`Server is successfully listening on port ${PORT}...`);
 });
 
 }).catch((err)=>{

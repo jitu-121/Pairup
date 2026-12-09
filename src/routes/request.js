@@ -96,4 +96,25 @@ reqRouter.post("/request/review/:status/:requestId",userAuth,async(req,res)=>
   }
 })
 
+ reqRouter.delete("/request/undo/:toUserId", userAuth, async (req, res) => {
+  try {
+    const fromUserId = req.user._id;
+    const { toUserId } = req.params;
+
+    const deleted = await ConnectionRequest.findOneAndDelete({
+      fromUserId,
+      toUserId,
+      status: { $in: ["ignored", "interested"] },
+    });
+
+    if (!deleted) {
+      return res.status(404).json({ message: "No reversible request found" });
+    }
+
+    res.json({ message: "Request undone", data: deleted });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
 module.exports=reqRouter;
